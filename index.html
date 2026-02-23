@@ -1,14 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix of Saju</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>안녕하세요</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="page">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark">S</span>
+                <div class="brand-text">
+                    <p class="brand-title">Matrix of Saju</p>
+                    <p class="brand-subtitle">Idol-toned destiny reading</p>
+                </div>
+            </div>
+            <p class="tagline">A modern BaZi interpretation with a little heat and a lot of precision.</p>
+        </header>
+
+        <main class="layout">
+            <section class="panel input-panel">
+                <h1>Your Birth Data</h1>
+                <p class="panel-lede">Enter your birth details and let the chart align the four pillars.</p>
+
+                <form id="bazi-form">
+                    <label class="field">
+                        <span>Birth date (Gregorian)</span>
+                        <input type="date" id="birth-date" required>
+                    </label>
+
+                    <label class="field">
+                        <span>Birth time</span>
+                        <input type="time" id="birth-time" required>
+                    </label>
+
+                    <label class="field">
+                        <span>Birthplace</span>
+                        <input type="text" id="birthplace" placeholder="City, Country" required>
+                    </label>
+
+                    <label class="field">
+                        <span>Time zone offset (UTC hours)</span>
+                        <input type="number" id="tz-offset" step="0.25" min="-12" max="14" placeholder="-5" required>
+                        <small>Use the offset of the birthplace at the time of birth (e.g. -5, +9).</small>
+                    </label>
+
+                    <button type="submit" class="cta">Read My Destiny</button>
+                </form>
+
+                <div class="disclaimer">
+                    <p>This reading is for entertainment and self-reflection only.</p>
+                </div>
+            </section>
+
+            <section class="panel output-panel">
+                <div class="idol-card">
+                    <div class="idol-glow"></div>
+                    <div class="idol-profile">
+                        <div class="idol-hand">
+                            <span class="finger f1"></span>
+                            <span class="finger f2"></span>
+                            <span class="finger f3"></span>
+                            <span class="finger f4"></span>
+                            <span class="finger f5"></span>
+                            <span class="palm"></span>
+                        </div>
+                        <div>
+                            <p class="idol-name">Aiden</p>
+                            <p class="idol-role">20s idol interpreter</p>
+                        </div>
+                    </div>
+                    <p class="idol-quote">“Lean closer. I’ll translate the stars into something you can feel.”</p>
+                </div>
+
+                <div class="result-card">
+                    <h2>Four Pillars</h2>
+                    <div class="pillars" id="pillars-grid">
+                        <div class="pillar">
+                            <span class="pillar-label">Hour</span>
+                            <span class="pillar-stem" id="hour-stem">—</span>
+                            <span class="pillar-branch" id="hour-branch">—</span>
+                        </div>
+                        <div class="pillar">
+                            <span class="pillar-label">Day</span>
+                            <span class="pillar-stem" id="day-stem">—</span>
+                            <span class="pillar-branch" id="day-branch">—</span>
+                        </div>
+                        <div class="pillar">
+                            <span class="pillar-label">Month</span>
+                            <span class="pillar-stem" id="month-stem">—</span>
+                            <span class="pillar-branch" id="month-branch">—</span>
+                        </div>
+                        <div class="pillar">
+                            <span class="pillar-label">Year</span>
+                            <span class="pillar-stem" id="year-stem">—</span>
+                            <span class="pillar-branch" id="year-branch">—</span>
+                        </div>
+                    </div>
+                    <div class="reading">
+                        <h3>Reading</h3>
+                        <p id="reading-text">Enter your birth data to reveal your chart.</p>
+                        <div class="reading-meta" id="reading-meta"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="solarterms1900to2050.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
