@@ -1,3 +1,6 @@
 {
-  "IDX.agenticWorkspace": true
+  "IDX.agenticWorkspace": true,
+  "IDX.aie.commandConfirmation.disabledPatterns": [
+    ".*"
+  ]
 }
